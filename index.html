@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة التربوية والسلوكية | الكوتش حمزة محمد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 👑 الهوية البصرية الملكية الفاخرة (أسود x ذهبي) 👑 */
+        :root {
+            --bg-royal-black: #070707;   
+            --bg-royal-card: #111111;    
+            --accent-gold: #d4af37;       
+            --accent-glow: #f5e6a4;       
+            --text-pure-white: #ffffff;   
+            --text-royal-muted: #b3b3b3;  
+            --border-gold-alpha: rgba(212, 175, 55, 0.22); 
+            --royal-transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background-color: var(--bg-royal-black);
+            color: var(--text-pure-white);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            direction: rtl;
+            line-height: 1.9;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* 👑 الناف بار الملكي الفاخر والثابت 👑 */
+        .header {
+            background: rgba(7, 7, 7, 0.96);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gold);
+            box-shadow: 0 4px 35px rgba(0, 0, 0, 0.8);
+            box-sizing: border-box;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 46px;
+            width: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transition: var(--royal-transition);
+        }
+
+        .logo-container:hover .logo-img {
+            transform: rotate(360deg) scale(1.05);
+            box-shadow: 0 0 25px var(--accent-gold);
+        }
+
+        .logo-text {
+            color: var(--text-pure-white);
+            font-size: 1.35rem;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--royal-transition);
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--accent-gold);
+            border-color: var(--border-gold-alpha);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        /* قـسم التـرحيب البطولي */
+        .hero-section {
+            padding: 220px 6% 120px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-gold-alpha);
+        }
+
+        .hero-section h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.7);
+        }
+
+        .hero-section p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-royal-muted);
+        }
+
+        .btn-main-royal {
+            background: linear-gradient(135deg, #1f1f1f, #0d0d0d);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 16px 40px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--royal-transition);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+        }
+
+        .btn-main-royal:hover {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-glow));
+            color: var(--bg-royal-black);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* الفوتر الملكي */
+        .footer-royal {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-gold-alpha);
+            background: var(--bg-royal-card);
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 10px 4%; }
+            .nav { display: none; }
+            .hero-section h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <img src="WhatsApp Image 2026-07-04 at 11.41.03 PM.jpeg" alt="لوجو الموسوعة التربوية الفاخر" class="logo-img">
+            <div class="logo-text">الموسوعة <span>التربوية</span></div>
+        </a>
+        <nav class="nav">
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="packages.html">البرامج العلمية</a>
+            <a href="certificates.html">معرض الشهادات</a>
+            <a href="about.html">من أنا</a>
+            <a href="add_review.html">أضف رأيك</a>
+            <a href="booking.html">حجز استشارة</a>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <h1>مرحباً بك في الموسوعة التربوية والسلوكية</h1>
+        <p>منصتك الرائدة لتطوير وبناء مهارات جيل المستقبل، والنهوض بالوعي الأسري تحت إشراف مستشارك التربوي حمزة محمد.</p>
+        <a href="packages.html" class="btn-main-royal">استكشف البرامج العلمية الفاخرة ⚜️</a>
+    </section>
+
+    <footer class="footer-royal">
+        <p style="margin: 0;">&copy; 2026 الموسوعة التربوية والسلوكية للمدرب حمزة محمد. جميع الحقوق محفوظة.</p>
+        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--accent-gold);">
+            <a href="index.html" style="color: inherit; text-decoration: none; margin: 0 12px;">الرئيسية</a> | 
+            <a href="packages.html" style="color: inherit; text-decoration: none; margin: 0 12px;">البرامج العلمية</a> | 
+            <a href="certificates.html" style="color: inherit; text-decoration: none; margin: 0 12px;">معرض الشهادات</a> | 
+            <a href="about.html" style="color: inherit; text-decoration: none; margin: 0 12px;">من أنا</a> | 
+            <a href="add_review.html" style="color: inherit; text-decoration: none; margin: 0 12px;">أضف رأيك</a> | 
+            <a href="booking.html" style="color: inherit; text-decoration: none; margin: 0 12px;">حجز استشارة</a>
+        </p>
+    </footer>
+
+</body>
+</html>

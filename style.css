@@ -1,0 +1,205 @@
+/* استيراد خطوط عربية ملكية تليق بالموسوعة */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap');
+
+:root {
+    --bg-royal-black: #0d0d0d;   /* الأسود الملكي العميق والفخم */
+    --bg-royal-card: #141414;    /* أسود خفيف للكروت والبطاقات */
+    --accent-gold: #d4af37;       /* الذهبي الملكي النقي */
+    --accent-gold-hover: #f3e5ab; /* ذهبي فاتح ولامع عند تمرير الماوس */
+    --text-light: #ffffff;        /* نصوص بيضاء ناصعة */
+    --text-muted: #b3b3b3;        /* نصوص رمادية ناعمة للمعلومات الثانوية */
+    --border-gold: rgba(212, 175, 55, 0.25); /* حدود ذهبية شفافة وأنيقة */
+    --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.05); /* ظلال ذهبية خافتة */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-royal-black);
+    color: var(--text-light);
+    direction: rtl;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* 👑 الناف بار الملكي الفاخر (ثابت ومتناسق) 👑 */
+.header {
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(12px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent-gold);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* تصغير اللوجو بشكل احترافي ومتناسق جداً مع الهيدر */
+.logo-img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.logo-text {
+    color: var(--text-light);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+}
+
+.logo-text span {
+    color: var(--accent-gold);
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+/* تأثير التمرير والروابط النشطة باللون الذهبي */
+.nav a:hover, .nav a.active {
+    color: var(--accent-gold);
+    border-color: var(--border-gold);
+    background: rgba(212, 175, 55, 0.05);
+    transform: translateY(-2px);
+}
+
+/* الحاوية الكبرى للمحتوى لضمان عدم الاختفاء تحت الناف بار الثابت */
+.main-container {
+    padding: 140px 5% 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* الكروت والتصميمات الملكية ذات الخلفية السوداء الفخمة */
+.royal-card {
+    background: var(--bg-royal-card);
+    border-radius: 14px;
+    border: 1px solid var(--border-gold);
+    padding: 35px;
+    box-shadow: var(--shadow-gold);
+    margin-bottom: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.royal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent-gold), transparent);
+}
+
+.royal-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 12px 40px rgba(212, 175, 55, 0.12);
+}
+
+/* العناوين الذهبية الفخمة */
+.section-title {
+    color: var(--accent-gold);
+    font-family: 'Cairo', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.section-title::after {
+    content: '⚜️';
+    display: block;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    color: var(--accent-gold);
+}
+
+/* الأزرار الملكية الفاخرة باللون الأسود والذهبي */
+.btn-royal {
+    background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    padding: 12px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-royal:hover {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-hover));
+    color: #0d0d0d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+}
+
+/* حقول الإدخال الملكية المتناسقة */
+.input-royal {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-gold);
+    background: #1a1a1a;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-royal:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+    background: #222222;
+}
+
+/* الفوتر الملكي السفلي الموحد */
+.footer-royal {
+    background: #080808;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 35px;
+    border-top: 2px solid var(--accent-gold);
+    margin-top: 60px;
+}

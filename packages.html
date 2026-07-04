@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المناهج والحقائب التدريبية الملكية | الكوتش حمزة محمد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
+    <style>
+        /* 👑 الهوية البصرية الملكية الفاخرة (أسود x ذهبي) 👑 */
+        :root {
+            --bg-royal-black: #070707;   /* الأسود الملكي العميق والفخم */
+            --bg-royal-card: #111111;    /* أسود مخفف للخلفيات والكروت */
+            --bg-royal-inner: #181818;   /* درجة داكنة مبطنة للمحتوى المفتوح */
+            --accent-gold: #d4af37;       /* الذهبي الملكي النقي البراق */
+            --accent-glow: #f5e6a4;       /* ذهبي متوهج ولامع للتأثيرات الضوئية */
+            --text-pure-white: #ffffff;   /* نصوص بيضاء ناصعة ومريحة */
+            --text-royal-muted: #b3b3b3;  /* نصوص رمادية ناعمة للتفاصيل الهامشية */
+            --border-gold-alpha: rgba(212, 175, 55, 0.22); /* حدود ذهبية شفافة وأنيقة */
+            --royal-transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background-color: var(--bg-royal-black);
+            color: var(--text-pure-white);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            direction: rtl;
+            line-height: 1.9;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* 👑 الناف بار الملكي الفاخر والثابت 👑 */
+        .header {
+            background: rgba(7, 7, 7, 0.96);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gold);
+            box-shadow: 0 4px 35px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* تصغير حجم اللوجو باحترافية تامة ليتناسق مع الهيدر */
+        .logo-img {
+            height: 46px;
+            width: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transition: var(--royal-transition);
+        }
+
+        /* تأثير الدوران الملكي والتوهج الذهبي الفاخر للوجو عند التمرير بالماوس */
+        .logo-container:hover .logo-img {
+            transform: rotate(360deg) scale(1.05);
+            box-shadow: 0 0 25px var(--accent-gold);
+        }
+
+        .logo-text {
+            color: var(--text-pure-white);
+            font-size: 1.35rem;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--royal-transition);
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--accent-gold);
+            border-color: var(--border-gold-alpha);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        /* البانر العلوي الترحيبي الفخم للموقع */
+        .hero-banner-section {
+            padding: 170px 6% 80px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(17, 17, 17, 0.3) 0%, var(--bg-royal-black) 100%);
+            border-bottom: 1px solid var(--border-gold-alpha);
+        }
+
+        .hero-banner-section h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .hero-banner-section p {
+            font-size: 1.25rem;
+            max-width: 850px;
+            margin: 0 auto;
+            color: var(--text-royal-muted);
+        }
+
+        /* الحاوية الرئيسية الكبرى للمحتوى والداتا */
+        .main-container {
+            padding: 40px 5% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* لوحة إرشادية تقديمية لزيادة الحشو الفخم والإقناع البيعي */
+        .royal-intro-panel {
+            background: var(--bg-royal-card);
+            border: 1px solid var(--border-gold-alpha);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .royal-intro-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), transparent);
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .panel-feature {
+            background: rgba(255,255,255,0.02);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            text-align: center;
+            transition: var(--royal-transition);
+        }
+
+        .panel-feature:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        .panel-feature .icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .panel-feature h4 {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .panel-feature p {
+            color: var(--text-royal-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .section-title {
+            color: var(--accent-gold);
+            font-size: 2.3rem;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+            margin: 50px 0 30px;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '⚜️⚜️⚜️';
+            display: block;
+            font-size: 1rem;
+            margin-top: 8px;
+            letter-spacing: 6px;
+            color: var(--accent-gold);
+        }
+
+        /* 👑 التأثيرات الحركية الملكية للأكورديون الديناميكي 👑 */
+        .accordion-wrapper {
+            margin-top: 30px;
+            min-height: 200px;
+        }
+
+        .royal-accordion-item {
+            background: var(--bg-royal-card);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-gold-alpha);
+            overflow: hidden;
+            transition: var(--royal-transition);
+            position: relative;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* تأثير التوهج الفاخر والحركة الانسيابية المرتدة للأعلى عند تمرير الماوس */
+        .royal-accordion-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.15);
+        }
+
+        .royal-accordion-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), transparent);
+        }
+
+        .accordion-header-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 24px 30px;
+            text-align: right;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            outline: none;
+            transition: var(--royal-transition);
+        }
+
+        .accordion-title-block h3 {
+            color: var(--text-pure-white);
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            transition: var(--royal-transition);
+        }
+
+        .royal-accordion-item:hover .accordion-title-block h3 {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .accordion-title-block .meta-info {
+            font-size: 0.9rem;
+            color: var(--text-royal-muted);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .accordion-icon-arrow {
+            width: 34px;
+            height: 34px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-weight: bold;
+            transition: var(--royal-transition);
+            border: 1px solid var(--border-gold-alpha);
+        }
+
+        .royal-accordion-item.active .accordion-icon-arrow {
+            transform: rotate(180deg);
+            background: var(--accent-gold);
+            color: var(--bg-royal-black);
+            box-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        /* انسيابية مرنة لحركة فتح وغلق الكرت المضاف حديثاً */
+        .accordion-body-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease;
+            padding: 0 30px;
+            background: var(--bg-royal-inner);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .royal-accordion-item.active .accordion-body-content {
+            padding: 35px 30px;
+        }
+
+        .content-rich-text {
+            color: #e0e0e0;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .content-rich-text p {
+            white-space: pre-wrap; /* للحفاظ على تنسيق النزول لسطر جديد المكتوب في الكنترول */
+        }
+
+        .cta-inner-box {
+            background: rgba(212, 175, 55, 0.02);
+            border: 1px dashed var(--accent-gold);
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .cta-inner-box p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        /* زر ملكي فاخر متوهج للحجز والتنقل */
+        .btn-royal {
+            background: linear-gradient(135deg, #1e1e1e, #0f0f0f);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--royal-transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-royal:hover {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-glow));
+            color: var(--bg-royal-black);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4);
+        }
+
+        /* رسائل الحالة أثناء تحميل الداتا */
+        .status-msg {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-royal {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-gold-alpha);
+            background: var(--bg-royal-card);
+            margin-top: 80px;
+        }
+
+        /* تصميم متجاوب واحترافي للهواتف */
+        @media (max-width: 768px) {
+            .header { padding: 10px 4%; }
+            .nav { display: none; } 
+            .hero-banner-section h1 { font-size: 2.1rem; }
+            .accordion-header-btn { padding: 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+            .accordion-icon-arrow { align-self: flex-end; }
+            .cta-inner-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <img src="WhatsApp Image 2026-07-04 at 11.41.03 PM.jpeg" alt="لوجو الموسوعة التربوية الفاخر" class="logo-img">
+            <div class="logo-text">الموسوعة <span>التربوية</span></div>
+        </a>
+        <nav class="nav">
+            <a href="index.html">الرئيسية</a>
+            <a href="packages.html" class="active">البرامج العلمية</a>
+            <a href="certificates.html">معرض الشهادات</a>
+            <a href="about.html">من أنا</a>
+            <a href="add_review.html">أضف رأيك</a>
+            <a href="booking.html">حجز استشارة</a>
+        </nav>
+    </header>
+
+    <section class="hero-banner-section">
+        <h1>الحقائب والبرامج التخصصية المعتمدة</h1>
+        <p>مناهج تربوية وسلوكية متكاملة صممت وصيغت بعناية فائقة لتمكين الأسر وحماية الأبناء وبناء دروع مرونة نفسية متينة.</p>
+    </section>
+
+    <main class="main-container">
+        
+        <div class="royal-intro-panel">
+            <h3 style="color: var(--accent-gold); font-size: 1.6rem; margin-bottom: 10px; font-family: 'Cairo'; text-align: center;">لماذا برامج الموسوعة التربوية؟</h3>
+            <p style="color: #e0e0e0; text-align: center; max-width: 900px; margin: 0 auto 30px;">
+                تعتمد فلسفتنا التدريبية على تحويل النظريات السلوكية المعقدة إلى أدوات تطبيقية يومية يسهل على أولياء الأمور والمربين ممارستها، مما يضمن نتائج ملموسة واستقرار نفسي طويل الأمد داخل الكيان الأسري.
+            </p>
+            <div class="panel-grid">
+                <div class="panel-feature">
+                    <span class="icon">💎</span>
+                    <h4>تأصيل علمي رصين</h4>
+                    <p>مادة مبنية بالكامل على أسس علمية ونفسية معتمدة تناسب تحديات مجتمعاتنا العربية الحالية.</p>
+                </div>
+                <div class="panel-feature">
+                    <span class="icon">🛠️</span>
+                    <h4>أدوات وحلول عملية</h4>
+                    <p>الحقائب تسلمك استراتيجيات حوار، جداول متابعة يومية، وخطوات تنفيذية فورية لحل المشكلات.</p>
+                </div>
+                <div class="panel-feature">
+                    <span class="icon">🔒</span>
+                    <h4>بيئة آمنة وسرية</h4>
+                    <p>نراعي أدق معايير الخصوصية والسرية التامة لضمان راحة وطمأنينة كافة الأسر والعملاء المستفيدين.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">استكشف برامجنا المتاحة حالياً</h2>
+
+        <div class="accordion-wrapper" id="packagesContainer">
+            <div class="status-msg" id="statusMessage">⏳ جاري جلب الحقائب والبرامج الفاخرة من لوحة التحكم...</div>
+        </div>
+
+    </main>
+
+    <footer class="footer-royal">
+        <p style="margin: 0;">&copy; 2026 الموسوعة التربوية والسلوكية للمدرب حمزة محمد. جميع الحقوق محفوظة.</p>
+        <p style="font-size: 0.9rem; margin-top: 15px; color: var(--accent-gold);">
+            <a href="index.html" style="color: inherit; text-decoration: none; margin: 0 12px;">الرئيسية</a> | 
+            <a href="packages.html" style="color: inherit; text-decoration: none; margin: 0 12px;">البرامج العلمية</a> | 
+            <a href="certificates.html" style="color: inherit; text-decoration: none; margin: 0 12px;">معرض الشهادات</a> | 
+            <a href="about.html" style="color: inherit; text-decoration: none; margin: 0 12px;">من أنا</a> | 
+            <a href="booking.html" style="color: inherit; text-decoration: none; margin: 0 12px;">حجز استشارة</a>
+        </p>
+    </footer>
+
+    <script>
+        // تهيئة الاتصال الصحيح بقاعدة بيانات Supabase الخاصة بمشروعك
+        const MY_PROJECT_URL = "https://eiugdyuvxcxdngbmcufo.supabase.co"; 
+        const MY_PROJECT_KEY = "sb_publishable_AtAO7Q9x77UearE1ARf_Rw_ejrN9Alv"; 
+        const clientSupabase = supabase.createClient(MY_PROJECT_URL, MY_PROJECT_KEY);
+
+        // دالة جلب وعرض الحقائب التدريبية المبعوثة من الكنترول ديناميكياً
+        async function fetchAndRenderPackages() {
+            const container = document.getElementById('packagesContainer');
+
+            try {
+                // جلب الحقائب المرتبة والمرفوعة من الكنترول بالكامل تنازلياً حسب الـ ID
+                const { data: dbPackages, error } = await clientSupabase
+                    .from('packages')
+                    .select('*')
+                    .order('id', { ascending: false });
+
+                if (error) throw error;
+
+                // تنظيف حاوية العرض قبل حقن البيانات
+                container.innerHTML = '';
+
+                if (dbPackages && dbPackages.length > 0) {
+                    dbPackages.forEach((pkg, index) => {
+                        const packageHtml = `
+                            <div class="royal-accordion-item">
+                                <div class="accordion-header-btn">
+                                    <div class="accordion-title-block">
+                                        <h3>${dbPackages.length - index}. ${pkg.title}</h3>
+                                        <div class="meta-info">
+                                            <span>📜 برنامج معتمد</span>
+                                            <span>⏳ مادة علمية متكاملة ومحدثة من الكنترول</span>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-icon-arrow">▼</div>
+                                </div>
+                                <div class="accordion-body-content">
+                                    <div class="content-rich-text">
+                                        ${pkg.description ? `<p style="font-weight: 600; color: var(--accent-gold); font-size: 1.15rem; margin-bottom: 15px;">${pkg.description}</p>` : ''}
+                                        <p>${pkg.content}</p>
+                                        
+                                        <div class="cta-inner-box">
+                                            <p>هل تود الاستفسار عن تفاصيل إضافية أو التسجيل المباشر في هذا البرنامج التخصصي؟</p>
+                                            <a href="booking.html" class="btn-royal">طلب البرنامج وتنسيق موعد الآن 📥</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        container.insertAdjacentHTML('beforeend', packageHtml);
+                    });
+
+                    // تفعيل تأثيرات الحركة والفتح بعد اكتمال بناء عناصر الكروت
+                    activateAccordionMechanics();
+                } else {
+                    container.innerHTML = '<div class="status-msg">⚜️ لا توجد حقائب تدريبية معروضة حالياً. يمكنك إضافتها فوراً من الكنترول! ⚜️</div>';
+                }
+
+            } catch (err) {
+                console.error("Error loading control packages:", err);
+                container.innerHTML = '<div class="status-msg" style="color:#ff6b6b;">❌ حدث خطأ أثناء جلب الحقائب من الكنترول. تأكد من اتصال السيرفر.</div>';
+            }
+        }
+
+        // دالة التحكم في الانسيابية الحركية وفتح وإغلاق الكروت (UI/UX الملكي)
+        function activateAccordionMechanics() {
+            const items = document.querySelectorAll('.royal-accordion-item');
+            
+            items.forEach(item => {
+                const btn = item.querySelector('.accordion-header-btn');
+                const body = item.querySelector('.accordion-body-content');
+                
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إغلاق أي كرت آخر مفتوح لضمان تجربة تصفح فاخرة ومنظمة
+                    items.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.accordion-body-content').style.maxHeight = null;
+                        }
+                    });
+
+                    // تبديل الحالة وحساب الارتفاع الكلي للمحتوى ديناميكياً مع مساحة تنفس إضافية
+                    const isActive = item.classList.toggle('active');
+                    if (isActive) {
+                        body.style.maxHeight = body.scrollHeight + 70 + "px";
+                    } else {
+                        body.style.maxHeight = null;
+                    }
+                });
+            });
+        }
+
+        // التشغيل التلقائي للدالة فور تحميل الصفحة بالكامل
+        window.onload = fetchAndRenderPackages;
+    </script>
+</body>
+</html>
